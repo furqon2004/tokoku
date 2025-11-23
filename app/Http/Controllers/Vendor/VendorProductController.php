@@ -39,6 +39,10 @@ class VendorProductController extends Controller
             'description' => 'nullable|string',
             'image' => 'nullable|image|max:2048'
         ]);
+        
+        if ($request->price > 9999999999999) {
+            return back()->withErrors('Harga terlalu besar.');
+        }
 
         if ($request->hasFile('image')) {
             $validated['image'] = $request->file('image')->store('products', 'public');
