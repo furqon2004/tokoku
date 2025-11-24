@@ -1,4 +1,4 @@
-@extends('layouts.customer') {{-- Asumsikan Anda menggunakan layout customer --}}
+@extends('layouts.customer') 
 
 @section('content')
     <div class="max-w-7xl mx-auto px-4 py-8">
@@ -24,12 +24,7 @@
                             </div>
                             <div>
                                 <p class="text-sm text-gray-500">Status</p>
-                                <span class="px-3 py-1 text-xs font-semibold rounded-full 
-                                    @if($order->status == 'pending') bg-yellow-100 text-yellow-800
-                                    @elseif($order->status == 'shipped') bg-blue-100 text-blue-800
-                                    @elseif($order->status == 'delivered') bg-green-200 text-green-900
-                                    @else bg-gray-100 text-gray-800
-                                    @endif">
+                                <span class="px-3 py-1 text-xs font-semibold rounded-full {{ $order->status_class }}">
                                     {{ ucfirst($order->status) }}
                                 </span>
                             </div>
@@ -52,16 +47,11 @@
                                     class="text-purple-600 hover:text-purple-800 font-medium transition">
                                     Lihat Detail &raquo;
                                 </a>
-
-
                             </div>
                         </div>
-
                     </div>
                 @endforeach
             </div>
-
-            {{-- Pagination --}}
             <div class="mt-8">
                 {{ $orders->links() }}
             </div>

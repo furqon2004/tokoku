@@ -19,6 +19,15 @@ class Order extends Model
     {
         return $this->belongsTo(Product::class);
     }
-  
+    public function getStatusClassAttribute()
+    {
+        return match ($this->status) {
+            'pending' => 'bg-yellow-100 text-yellow-800',
+            'shipped' => 'bg-blue-100 text-blue-800',
+            'delivered' => 'bg-green-200 text-green-900',
+            default => 'bg-gray-100 text-gray-800',
+        };
+    }
+
 
 }
