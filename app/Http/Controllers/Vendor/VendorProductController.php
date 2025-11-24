@@ -23,6 +23,7 @@ class VendorProductController extends Controller
 
         return view('vendor.products.index', compact('products'));
     }
+
     public function create()
     {
         $categories = Category::all();
@@ -39,7 +40,7 @@ class VendorProductController extends Controller
             'description' => 'nullable|string',
             'image' => 'nullable|image|max:2048'
         ]);
-        
+
         if ($request->price > 9999999999999) {
             return back()->withErrors('Harga terlalu besar.');
         }
@@ -49,6 +50,14 @@ class VendorProductController extends Controller
         }
 
         $validated['vendor_id'] = Auth::id();
+
+        if ($validated['stock'] == 0) {
+            $validated['status'] = 'suspended';
+        } elseif ($validated['stock'] <= 5) {
+            $validated['status'] = 'low_stock';
+        } else {
+            $validated['status'] = 'active';
+        }
 
         Product::create($validated);
 
@@ -78,13 +87,20 @@ class VendorProductController extends Controller
             'image' => 'nullable|image|max:2048'
         ]);
 
-        // Hapus gambar lama jika upload baru
         if ($request->hasFile('image')) {
             if ($product->image && Storage::disk('public')->exists($product->image)) {
                 Storage::disk('public')->delete($product->image);
             }
 
             $validated['image'] = $request->file('image')->store('products', 'public');
+        }
+
+        if ($validated['stock'] == 0) {
+            $validated['status'] = 'suspended';
+        } elseif ($validated['stock'] <= 5) {
+            $validated['status'] = 'low_stock';
+        } else {
+            $validated['status'] = 'active';
         }
 
         $product->update($validated);

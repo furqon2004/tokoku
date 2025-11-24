@@ -112,7 +112,12 @@ Route::middleware(['auth', 'role:customer,admin,vendor'])
         Route::post('/password/change', [CustomerProfileController::class, 'updatePassword'])->name('password.update');
 
         // Reviews
-        Route::post('/product/{id}/review', [CustomerReviewController::class, 'rateProduct'])->name('review');
+        Route::get('/product/{id}/review', [CustomerReviewController::class, 'create'])
+            ->name('review.form');
+        Route::post('/review/{product}', [CustomerReviewController::class, 'store'])
+            ->name('review');
+        Route::post('/review/{productId}', [CustomerReviewController::class, 'rateProduct'])
+            ->name('review.store');
 
         // Cart
         Route::get('/cart', [CustomerCartController::class, 'index'])->name('cart.index');
